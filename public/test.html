@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 气候模型测试套件</title>
+    <link rel="stylesheet" href="test.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 气候模型测试套件</h1>
+            <p class="subtitle">能量平衡 · 温盐环流 · 极端事件 · 反馈机制 · 蒙特卡洛 · 边界情景</p>
+            <div class="nav-links">
+                <a href="index.html">← 返回模拟</a>
+            </div>
+        </header>
+
+        <div class="controls-bar">
+            <button id="runAllBtn" class="btn btn-primary">▶ 运行所有测试</button>
+            <button id="runEnergyBtn" class="btn btn-secondary">⚡ 能量平衡</button>
+            <button id="runCirculationBtn" class="btn btn-secondary">🌊 温盐环流</button>
+            <button id="runExtremeBtn" class="btn btn-secondary">⚠️ 极端事件</button>
+            <button id="runFeedbackBtn" class="btn btn-secondary">🔄 反馈机制</button>
+            <button id="runAdvancedBtn" class="btn btn-secondary">🔬 高级反馈</button>
+            <button id="runMonteCarloBtn" class="btn btn-secondary">📊 蒙特卡洛</button>
+            <button id="runBoundaryBtn" class="btn btn-secondary">🌡️ 边界条件</button>
+            <button id="exportBtn" class="btn btn-success">📥 导出报告</button>
+        </div>
+
+        <div class="main-content">
+            <div class="test-results">
+                <div class="summary-card">
+                    <h3>📊 测试摘要</h3>
+                    <div class="summary-stats">
+                        <div class="stat passed">
+                            <span class="value" id="passedCount">0</span>
+                            <span class="label">通过</span>
+                        </div>
+                        <div class="stat warning">
+                            <span class="value" id="warningCount">0</span>
+                            <span class="label">警告</span>
+                        </div>
+                        <div class="stat failed">
+                            <span class="value" id="failedCount">0</span>
+                            <span class="label">失败</span>
+                        </div>
+                        <div class="stat total">
+                            <span class="value" id="totalCount">0</span>
+                            <span class="label">总计</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="test-section" id="energySection">
+                    <div class="section-header">
+                        <h3>⚡ 能量平衡模型测试</h3>
+                        <span class="status-badge" id="energyStatus">未运行</span>
+                    </div>
+                    <div id="energyTests" class="test-list"></div>
+                </div>
+
+                <div class="test-section" id="circulationSection">
+                    <div class="section-header">
+                        <h3>🌊 温盐环流稳定性测试</h3>
+                        <span class="status-badge" id="circulationStatus">未运行</span>
+                    </div>
+                    <div id="circulationTests" class="test-list"></div>
+                </div>
+
+                <div class="test-section" id="extremeSection">
+                    <div class="section-header">
+                        <h3>⚠️ 极端事件预测测试</h3>
+                        <span class="status-badge" id="extremeStatus">未运行</span>
+                    </div>
+                    <div id="extremeTests" class="test-list"></div>
+                </div>
+
+                <div class="test-section" id="feedbackSection">
+                    <div class="section-header">
+                        <h3>🔄 反馈机制测试</h3>
+                        <span class="status-badge" id="feedbackStatus">未运行</span>
+                    </div>
+                    <div id="feedbackTests" class="test-list"></div>
+                </div>
+
+                <div class="test-section" id="advancedSection">
+                    <div class="section-header">
+                        <h3>🔬 高级反馈机制测试</h3>
+                        <span class="status-badge" id="advancedStatus">未运行</span>
+                    </div>
+                    <div id="advancedTests" class="test-list"></div>
+                </div>
+
+                <div class="test-section" id="monteCarloSection">
+                    <div class="section-header">
+                        <h3>📊 不确定性分析测试</h3>
+                        <span class="status-badge" id="monteCarloStatus">未运行</span>
+                    </div>
+                    <div id="monteCarloTests" class="test-list"></div>
+                </div>
+
+                <div class="test-section" id="boundarySection">
+                    <div class="section-header">
+                        <h3>🌡️ 边界条件测试</h3>
+                        <span class="status-badge" id="boundaryStatus">未运行</span>
+                    </div>
+                    <div id="boundaryTests" class="test-list"></div>
+                </div>
+            </div>
+
+            <div class="visualization-panel">
+                <h3>📈 测试可视化</h3>
+                <div class="chart-container">
+                    <canvas id="energyChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="sensitivityChart"></canvas>
+                </div>
+                <div class="metrics-panel">
+                    <h4>实时参数</h4>
+                    <div id="liveMetrics"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="climate-model.js"></script>
+    <script src="test.js"></script>
+</body>
+</html>

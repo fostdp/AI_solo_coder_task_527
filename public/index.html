@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全球洋流与气候模拟</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 全球洋流与气候模拟</h1>
+            <p class="subtitle">探索温室气体如何影响全球气候系统</p>
+            <div class="nav-links">
+                <a href="test.html" target="_blank">🧪 模型测试</a>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="canvas-container">
+                <canvas id="simulationCanvas"></canvas>
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="legend-color cold"></span>
+                        <span>寒流</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color warm"></span>
+                        <span>暖流</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color wind"></span>
+                        <span>风带</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color ice"></span>
+                        <span>海冰</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color elnino"></span>
+                        <span>厄尔尼诺区</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="control-panel">
+                    <h2>⚙️ 控制面板</h2>
+                    
+                    <div class="control-group">
+                        <label>
+                            <span>温室气体浓度: <span id="gasValue">400</span> ppm</span>
+                            <input type="range" id="gasSlider" min="280" max="1200" value="400" step="10">
+                        </label>
+                        <div class="range-labels">
+                            <span>工业革命前</span>
+                            <span>当前</span>
+                            <span>极高排放</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>
+                            <span>📊 碳排放情景:</span>
+                            <select id="scenarioSelect" class="form-select">
+                                <option value="custom">自定义</option>
+                                <option value="rcp26">RCP 2.6 - 低排放</option>
+                                <option value="rcp45">RCP 4.5 - 中低排放</option>
+                                <option value="rcp60">RCP 6.0 - 中排放</option>
+                                <option value="rcp85">RCP 8.5 - 高排放</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="control-group">
+                        <label>
+                            <span>🌊 ENSO事件:</span>
+                            <select id="ensoSelect" class="form-select">
+                                <option value="neutral">正常状态</option>
+                                <option value="elnino">厄尔尼诺</option>
+                                <option value="lanina">拉尼娜</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="control-group">
+                        <label>
+                            <span>🧊 海冰反射率反馈: <span id="albedoValue">0</span>%</span>
+                            <input type="range" id="albedoSlider" min="0" max="100" value="0" step="5">
+                        </label>
+                    </div>
+
+                    <div class="control-group chart-buttons">
+                        <label>📈 数据可视化:</label>
+                        <div class="chart-btn-group">
+                            <button id="scenarioChartBtn" class="btn btn-chart">显示对比</button>
+                            <button id="historicalChartBtn" class="btn btn-chart">显示趋势</button>
+                        </div>
+                    </div>
+
+                    <div class="scenario-info">
+                        <div class="scenario-card" id="scenario-rcp26" style="background: rgba(74, 222, 128, 0.1); border-color: #4ade80;">
+                            <span class="scenario-label">RCP 2.6</span>
+                            <span class="scenario-desc">严格减排</span>
+                            <span class="scenario-temp">+1.0°C</span>
+                            <span class="scenario-gas">420 ppm</span>
+                        </div>
+                        <div class="scenario-card" id="scenario-rcp45" style="background: rgba(96, 165, 250, 0.1); border-color: #60a5fa;">
+                            <span class="scenario-label">RCP 4.5</span>
+                            <span class="scenario-desc">中低排放</span>
+                            <span class="scenario-temp">+1.8°C</span>
+                            <span class="scenario-gas">540 ppm</span>
+                        </div>
+                        <div class="scenario-card" id="scenario-rcp60" style="background: rgba(251, 191, 36, 0.1); border-color: #fbbf24;">
+                            <span class="scenario-label">RCP 6.0</span>
+                            <span class="scenario-desc">中等排放</span>
+                            <span class="scenario-temp">+2.2°C</span>
+                            <span class="scenario-gas">670 ppm</span>
+                        </div>
+                        <div class="scenario-card" id="scenario-rcp85" style="background: rgba(239, 68, 68, 0.1); border-color: #ef4444;">
+                            <span class="scenario-label">RCP 8.5</span>
+                            <span class="scenario-desc">高排放</span>
+                            <span class="scenario-temp">+3.7°C</span>
+                            <span class="scenario-gas">936 ppm</span>
+                        </div>
+                        <div class="scenario-card" id="scenario-current" style="background: rgba(168, 85, 247, 0.1); border-color: #a855f7;">
+                            <span class="scenario-label">当前设置</span>
+                            <span class="scenario-desc">实时状态</span>
+                            <span class="scenario-temp" id="currentScenarioTemp">+0.0°C</span>
+                            <span class="scenario-gas" id="currentScenarioGas">280 ppm</span>
+                        </div>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">🌡️ 全球平均温度</span>
+                            <span class="stat-value" id="tempValue">15.0°C</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">📈 温度变化</span>
+                            <span class="stat-value" id="tempChange">+0.0°C</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">🌊 洋流强度</span>
+                            <span class="stat-value" id="currentStrength">正常</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">🧊 海冰覆盖</span>
+                            <span class="stat-value" id="iceCoverage">15%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">🔆 反照率效应</span>
+                            <span class="stat-value" id="albedoEffect">+0.0°C</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">🌊 ENSO状态</span>
+                            <span class="stat-value" id="ensoStatus">正常</span>
+                        </div>
+                    </div>
+
+                    <div class="buttons">
+                        <button id="startBtn" class="btn btn-primary">开始模拟</button>
+                        <button id="pauseBtn" class="btn btn-secondary">暂停</button>
+                        <button id="resetBtn" class="btn btn-warning">重置</button>
+                        <button id="saveBtn" class="btn btn-success">保存记录</button>
+                    </div>
+                </div>
+
+                <div class="history-panel">
+                    <h3>📊 参数历史记录</h3>
+                    <div id="historyList" class="history-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
